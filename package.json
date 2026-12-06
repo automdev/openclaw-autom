@@ -1,0 +1,77 @@
+{
+  "name": "@autom/openclaw-autom",
+  "version": "0.1.0",
+  "description": "OpenClaw web_search provider for Autom: live Google, Bing, Brave and DuckDuckGo results through the Autom SERP API.",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "web-search",
+    "serp",
+    "google-search",
+    "bing",
+    "brave-search",
+    "duckduckgo",
+    "autom"
+  ],
+  "homepage": "https://autom.dev",
+  "bugs": {
+    "url": "https://github.com/automdev/openclaw-autom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/automdev/openclaw-autom.git"
+  },
+  "license": "MIT",
+  "author": "Autom (https://autom.dev)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "openclaw": "^2026.12.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@autom/openclaw-autom",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.3"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.3"
+    },
+    "build": {
+      "openclawVersion": "2026.12.3",
+      "pluginSdkVersion": "2026.12.3"
+    },
+    "release": {
+      "publishToClawHub": true,
+      "publishToNpm": false
+    }
+  }
+}

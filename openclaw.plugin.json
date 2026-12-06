@@ -1,0 +1,83 @@
+{
+  "id": "autom",
+  "name": "Autom",
+  "description": "Web search through the Autom SERP API: Google, Bing, Brave and DuckDuckGo results.",
+  "categories": ["web"],
+  "recommendedPrompts": [
+    "Search the web for this week's news about electric vehicle batteries.",
+    "Find the official release notes for the latest Node.js version.",
+    "Search Bing for reviews of the best budget laptops this year."
+  ],
+  "activation": {
+    "onStartup": false
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "autom",
+        "authMethods": ["api-key"],
+        "envVars": ["AUTOM_API_KEY"]
+      }
+    ]
+  },
+  "uiHints": {
+    "webSearch.apiKey": {
+      "label": "Autom API Key",
+      "help": "Autom API key (fallback: AUTOM_API_KEY env var). Create one at https://app.autom.dev.",
+      "sensitive": true,
+      "placeholder": "your Autom API key"
+    },
+    "webSearch.engine": {
+      "label": "Default Search Engine",
+      "help": "Engine used when the agent does not pick one: google (default), bing, brave or duckduckgo."
+    },
+    "webSearch.country": {
+      "label": "Default Country",
+      "help": "Optional 2-letter country code used when the agent does not pass one, for example us or de.",
+      "advanced": true
+    },
+    "webSearch.language": {
+      "label": "Default Language",
+      "help": "Optional language code used when the agent does not pass one, for example en or de.",
+      "advanced": true
+    }
+  },
+  "contracts": {
+    "webSearchProviders": ["autom"]
+  },
+  "configGroups": [
+    {
+      "id": "web-search",
+      "title": "Web search",
+      "order": 10,
+      "properties": ["webSearch"]
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "webSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": {
+            "type": ["string", "object"]
+          },
+          "engine": {
+            "type": "string",
+            "enum": ["google", "bing", "brave", "duckduckgo"]
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,4})?$"
+          }
+        }
+      }
+    }
+  }
+}
